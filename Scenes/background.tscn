@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://bergkv5k0lj6m"]
+
+[ext_resource type="Script" uid="uid://dnbbhvyfcta2t" path="res://Scripts/background.gd" id="1_pojwb"]
+[ext_resource type="Texture2D" uid="uid://diddfwligjaki" path="res://Sprites/grass.png" id="1_sn1xx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pojwb"]
+size = Vector2(800, 600)
+
+[node name="background" type="Node2D" unique_id=1986846270]
+script = ExtResource("1_pojwb")
+
+[node name="top" type="Area2D" parent="." unique_id=1872918298]
+visible = false
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="top" unique_id=1354154913]
+position = Vector2(0, -600)
+shape = SubResource("RectangleShape2D_pojwb")
+
+[node name="bottom" type="Area2D" parent="." unique_id=1262785873]
+visible = false
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bottom" unique_id=168995020]
+position = Vector2(0, 600)
+shape = SubResource("RectangleShape2D_pojwb")
+
+[node name="left" type="Area2D" parent="." unique_id=1555209088]
+visible = false
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="left" unique_id=1781247306]
+position = Vector2(-800, 0)
+shape = SubResource("RectangleShape2D_pojwb")
+
+[node name="right" type="Area2D" parent="." unique_id=1265081207]
+visible = false
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="right" unique_id=210464445]
+position = Vector2(800, 0)
+shape = SubResource("RectangleShape2D_pojwb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1408915440]
+z_index = -1
+position = Vector2(-800, -600)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=711464985]
+z_index = -1
+position = Vector2(-800, 0)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D7" type="Sprite2D" parent="." unique_id=97127823]
+z_index = -1
+position = Vector2(-800, 600)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=867924106]
+z_index = -1
+position = Vector2(0, -600)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=709859695]
+z_index = -1
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D8" type="Sprite2D" parent="." unique_id=452661130]
+z_index = -1
+position = Vector2(0, 600)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=121628224]
+z_index = -1
+position = Vector2(800, -600)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D6" type="Sprite2D" parent="." unique_id=1601038749]
+z_index = -1
+position = Vector2(800, 0)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D9" type="Sprite2D" parent="." unique_id=383055597]
+z_index = -1
+position = Vector2(800, 600)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D10" type="Sprite2D" parent="." unique_id=1512366189]
+z_index = -1
+position = Vector2(-800, -1200)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D11" type="Sprite2D" parent="." unique_id=599266757]
+z_index = -1
+position = Vector2(0, -1200)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D12" type="Sprite2D" parent="." unique_id=146442163]
+z_index = -1
+position = Vector2(800, -1200)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D13" type="Sprite2D" parent="." unique_id=2066841725]
+z_index = -1
+position = Vector2(-800, 1200)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D14" type="Sprite2D" parent="." unique_id=1109413998]
+z_index = -1
+position = Vector2(0, 1200)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D15" type="Sprite2D" parent="." unique_id=1368456475]
+z_index = -1
+position = Vector2(800, 1200)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D16" type="Sprite2D" parent="." unique_id=328213986]
+z_index = -1
+position = Vector2(1600, -600)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D17" type="Sprite2D" parent="." unique_id=1650069250]
+z_index = -1
+position = Vector2(1600, 0)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D18" type="Sprite2D" parent="." unique_id=820023110]
+z_index = -1
+position = Vector2(1600, 600)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D19" type="Sprite2D" parent="." unique_id=999079876]
+z_index = -1
+position = Vector2(1600, -1200)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D20" type="Sprite2D" parent="." unique_id=448572835]
+z_index = -1
+position = Vector2(1600, 1200)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D21" type="Sprite2D" parent="." unique_id=966982187]
+z_index = -1
+position = Vector2(-1600, -600)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D22" type="Sprite2D" parent="." unique_id=476790804]
+z_index = -1
+position = Vector2(-1600, 0)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D23" type="Sprite2D" parent="." unique_id=118625732]
+z_index = -1
+position = Vector2(-1600, 600)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D24" type="Sprite2D" parent="." unique_id=315401016]
+z_index = -1
+position = Vector2(-1600, -1200)
+texture = ExtResource("1_sn1xx")
+
+[node name="Sprite2D25" type="Sprite2D" parent="." unique_id=1525631463]
+z_index = -1
+position = Vector2(-1600, 1200)
+texture = ExtResource("1_sn1xx")
+
+[connection signal="body_entered" from="top" to="." method="_on_top_body_entered"]
+[connection signal="body_entered" from="bottom" to="." method="_on_bottom_body_entered"]
+[connection signal="body_entered" from="left" to="." method="_on_left_body_entered"]
+[connection signal="body_entered" from="right" to="." method="_on_right_body_entered"]

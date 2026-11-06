@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cl51s65o1uwlk"]
+
+[ext_resource type="Script" uid="uid://kpxjlc6u5j5p" path="res://Scripts/werewolf.gd" id="1_jk8qu"]
+[ext_resource type="Texture2D" uid="uid://b52ktvcqfib7l" path="res://Sprites/werewolf.png" id="1_ytkyf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jk8qu"]
+size = Vector2(150, 250)
+
+[node name="Werewolf" type="CharacterBody2D" unique_id=1003030578]
+collision_mask = 6
+motion_mode = 1
+script = ExtResource("1_jk8qu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2030258559]
+shape = SubResource("RectangleShape2D_jk8qu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2008301608]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_ytkyf")
+offset = Vector2(0, -20)
