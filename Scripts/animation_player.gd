@@ -5,8 +5,3 @@ extends AnimationPlayer
 func _ready() -> void:
 	speed_scale = 0.5
 	play("move")
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

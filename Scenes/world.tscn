@@ -1,25 +1,16 @@
 [gd_scene format=3 uid="uid://cqktn0o13jyt5"]
 
+[ext_resource type="Script" uid="uid://d2nr0xt572ys3" path="res://Scripts/world.gd" id="1_5a7ea"]
 [ext_resource type="PackedScene" uid="uid://cl51s65o1uwlk" path="res://Scenes/werewolf.tscn" id="1_a02cp"]
 [ext_resource type="PackedScene" uid="uid://bergkv5k0lj6m" path="res://Scenes/background.tscn" id="2_go701"]
-[ext_resource type="PackedScene" uid="uid://da14syde5qonm" path="res://Scripts/Chicken.tscn" id="3_5a7ea"]
 
 [node name="World" type="Node2D" unique_id=1822147819]
+script = ExtResource("1_5a7ea")
 
 [node name="Werewolf" parent="." unique_id=1003030578 instance=ExtResource("1_a02cp")]
+unique_name_in_owner = true
 
 [node name="Camera2D" type="Camera2D" parent="Werewolf" unique_id=1948055267]
 zoom = Vector2(0.8, 0.8)
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
-drag_left_margin = 0.5
-drag_top_margin = 0.5
-drag_right_margin = 0.5
-drag_bottom_margin = 0.5
-editor_draw_drag_margin = true
-
-[node name="chicken" parent="." unique_id=1500224312 instance=ExtResource("3_5a7ea")]
-position = Vector2(-1600.9999, -1068.9999)
-scale = Vector2(5, 5)
 
 [node name="background" parent="." unique_id=1986846270 instance=ExtResource("2_go701")]

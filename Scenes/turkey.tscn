@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dhxhnnurpn84"]
+
+[ext_resource type="Texture2D" uid="uid://l651hp5cbmex" path="res://Sprites/turkey.png" id="1_ecnj1"]
+[ext_resource type="Script" uid="uid://cwsd7y0o7uc1i" path="res://Scripts/turkey.gd" id="1_jr36y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jr36y"]
+size = Vector2(72, 88)
+
+[node name="turkey" type="CharacterBody2D" unique_id=1334464986]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_jr36y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=350013509]
+shape = SubResource("RectangleShape2D_jr36y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1731280514]
+scale = Vector2(2, 2)
+texture = ExtResource("1_ecnj1")

@@ -11,7 +11,7 @@ func _ready() -> void:
 	pick_new_direction()
 	direction_timer.timeout.connect(_on_direction_timer_timeout)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	velocity = movement_direction * speed
 	move_and_slide()
 
