@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://da14syde5qonm"]
+
+[ext_resource type="Script" uid="uid://banj8n266uvth" path="res://Scripts/chicken.gd" id="1_eovvr"]
+[ext_resource type="Texture2D" uid="uid://dtqkoggmllnkt" path="res://Sprites/chicken.png" id="1_k4lb1"]
+[ext_resource type="Script" uid="uid://c1skmcbap3q4c" path="res://Scripts/animation_player.gd" id="3_vb1u8"]
+
+[sub_resource type="Animation" id="Animation_eovvr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_vb1u8"]
+resource_name = "move"
+length = 1.7333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0009999999, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j5dqi"]
+_data = {
+&"RESET": SubResource("Animation_eovvr"),
+&"move": SubResource("Animation_vb1u8")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eovvr"]
+size = Vector2(27.5, 26)
+
+[node name="Node2D" type="CharacterBody2D" unique_id=1500224312]
+script = ExtResource("1_eovvr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=471528873]
+position = Vector2(-0.5, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_k4lb1")
+hframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=928152430]
+root_node = NodePath("../Sprite2D")
+libraries/ = SubResource("AnimationLibrary_j5dqi")
+script = ExtResource("3_vb1u8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=269694803]
+position = Vector2(-0.75, 0)
+shape = SubResource("RectangleShape2D_eovvr")
+
+[node name="DirectionChangeTimer" type="Timer" parent="." unique_id=1271124355]
+wait_time = 2.0
+autostart = true

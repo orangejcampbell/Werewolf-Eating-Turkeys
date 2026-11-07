@@ -1,0 +1,31 @@
+extends CharacterBody2D
+
+@export var speed: float = 60.0
+
+var movement_direction: Vector2 = Vector2.ZERO
+
+@onready var direction_timer: Timer = $DirectionChangeTimer
+
+func _ready() -> void:
+	randomize()
+	pick_new_direction()
+	direction_timer.timeout.connect(_on_direction_timer_timeout)
+
+func _physics_process(delta: float) -> void:
+	velocity = movement_direction * speed
+	move_and_slide()
+
+func pick_new_direction() -> void:
+	# Pick a random 2D direction (up, down, left, right, or diagonal)
+	movement_direction = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized()
+	
+	# Optional: If you want 4-directional movement instead of smooth 360 degrees:
+	# var directions = [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]
+	# movement_direction = directions.pick_random()
+
+func _on_direction_timer_timeout() -> void:
+	# Randomly decide whether to keep moving or pause (idle) for a moment
+	if randf() < 0.2: # 20% chance to stop
+		movement_direction = Vector2.ZERO
+	else:
+		pick_new_direction()

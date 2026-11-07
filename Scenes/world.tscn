@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cl51s65o1uwlk" path="res://Scenes/werewolf.tscn" id="1_a02cp"]
 [ext_resource type="PackedScene" uid="uid://bergkv5k0lj6m" path="res://Scenes/background.tscn" id="2_go701"]
+[ext_resource type="PackedScene" uid="uid://da14syde5qonm" path="res://Scripts/Chicken.tscn" id="3_5a7ea"]
 
 [node name="World" type="Node2D" unique_id=1822147819]
 
@@ -16,5 +17,9 @@ drag_top_margin = 0.5
 drag_right_margin = 0.5
 drag_bottom_margin = 0.5
 editor_draw_drag_margin = true
+
+[node name="chicken" parent="." unique_id=1500224312 instance=ExtResource("3_5a7ea")]
+position = Vector2(-1600.9999, -1068.9999)
+scale = Vector2(5, 5)
 
 [node name="background" parent="." unique_id=1986846270 instance=ExtResource("2_go701")]
