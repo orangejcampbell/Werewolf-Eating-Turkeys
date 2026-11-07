@@ -43,7 +43,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eovvr"]
-size = Vector2(112, 100)
+size = Vector2(114, 100)
 
 [node name="Node2D" type="CharacterBody2D" unique_id=1500224312]
 collision_layer = 2
