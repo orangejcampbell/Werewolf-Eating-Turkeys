@@ -1,0 +1,8 @@
+extends Control
+
+#@onready var main = $"../Scenes/test_area" (idk what this is for)
+# Called when the node enters the scene tree for the first time.
+
+func _on_quit_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/Main_menu.tscn")
+	Engine.time_scale = 1

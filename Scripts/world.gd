@@ -8,7 +8,8 @@ var turkeyProgress: float = 0.0
 @export var maxTurkeysPerSecond: float = 1.0
 @export var minSpawnDistance: Vector2 = Vector2(800.0, 400.0)
 @export var maxSpawnDistance: Vector2 = Vector2(1000.0, 600.0)
-
+@onready var PauseMenu = %Werewolf/Camera2D/Pausemenu
+var Paused = false
 
 func _process(delta: float) -> void:
 	# spawning
@@ -20,6 +21,8 @@ func _process(delta: float) -> void:
 	while chickenProgress >= 1.0:
 		spawn(preload("res://Scenes/Chicken.tscn"))
 		chickenProgress -= 1.0
+	if Input.is_action_just_pressed("Pause"):
+		pause_menu()
 
 func spawn(bird: PackedScene) -> Node2D:
 	var newBird: Node2D = bird.instantiate()
@@ -47,3 +50,20 @@ func spawn(bird: PackedScene) -> Node2D:
 			))
 	add_child(newBird)
 	return newBird
+
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	GlobalData.world = self
+
+		
+func pause_menu():
+	if Paused:
+		PauseMenu.hide()
+		Engine.time_scale = 1
+	else:
+		PauseMenu.show()
+		Engine.time_scale = 0
+		
+	Paused = !Paused

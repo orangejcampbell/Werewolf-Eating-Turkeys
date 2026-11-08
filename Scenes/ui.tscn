@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://drab85wvkfeer"]
+
+[ext_resource type="Texture2D" uid="uid://c558wj54gnuqb" path="res://Sprites/meat.png" id="1_jxero"]
+[ext_resource type="Texture2D" uid="uid://bmf3bwoq5y5tx" path="res://Sprites/UIimage.png" id="1_qdvrb"]
+[ext_resource type="FontFile" uid="uid://cp7h8vq05kf55" path="res://Poco.ttf" id="3_2246s"]
+[ext_resource type="Script" uid="uid://d22dir34wvecx" path="res://Scripts/label.gd" id="3_nf4gj"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nf4gj"]
+texture = ExtResource("1_qdvrb")
+
+[node name="UI" type="Control" unique_id=45478574]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=344088699]
+layout_mode = 0
+offset_right = 215.0
+offset_bottom = 66.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_nf4gj")
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel" unique_id=1929967592]
+position = Vector2(31, 33)
+scale = Vector2(2.0454547, 2.1363635)
+texture = ExtResource("1_jxero")
+
+[node name="Score" type="Label" parent="." unique_id=917591243]
+layout_mode = 0
+offset_left = 97.0
+offset_top = -12.0
+offset_right = 202.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("3_2246s")
+theme_override_font_sizes/font_size = 49
+text = "test"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_nf4gj")

@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://d2nr0xt572ys3" path="res://Scripts/world.gd" id="1_5a7ea"]
 [ext_resource type="PackedScene" uid="uid://cl51s65o1uwlk" path="res://Scenes/werewolf.tscn" id="1_a02cp"]
 [ext_resource type="PackedScene" uid="uid://bergkv5k0lj6m" path="res://Scenes/background.tscn" id="2_go701"]
+[ext_resource type="PackedScene" uid="uid://0w1ifc6ifgro" path="res://Scenes/Pause_menu.tscn" id="3_8j60k"]
+[ext_resource type="PackedScene" uid="uid://drab85wvkfeer" path="res://Scenes/ui.tscn" id="4_fo5ed"]
 
 [node name="World" type="Node2D" unique_id=1822147819]
 script = ExtResource("1_5a7ea")
@@ -12,5 +14,16 @@ unique_name_in_owner = true
 
 [node name="Camera2D" type="Camera2D" parent="Werewolf" unique_id=1948055267]
 zoom = Vector2(0.8, 0.8)
+
+[node name="UI" parent="Werewolf/Camera2D" unique_id=45478574 instance=ExtResource("4_fo5ed")]
+offset_left = -720.0
+offset_top = -401.0
+
+[node name="Pausemenu" parent="Werewolf/Camera2D" unique_id=130129024 instance=ExtResource("3_8j60k")]
+visible = false
+offset_left = -718.0
+offset_top = -403.0
+offset_right = -718.0
+offset_bottom = -403.0
 
 [node name="background" parent="." unique_id=1986846270 instance=ExtResource("2_go701")]
