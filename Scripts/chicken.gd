@@ -6,6 +6,8 @@ var movement_direction: Vector2 = Vector2.ZERO
 
 @onready var direction_timer: Timer = $DirectionChangeTimer
 
+var movementsRemaining: int = 20
+
 func _ready() -> void:
 	randomize()
 	pick_new_direction()
@@ -25,7 +27,10 @@ func pick_new_direction() -> void:
 
 func _on_direction_timer_timeout() -> void:
 	# Randomly decide whether to keep moving or pause (idle) for a moment
-	if randf() < 0.2: # 20% chance to stop
+	movementsRemaining -= 1
+	if movementsRemaining == 0:
+		queue_free()
+	elif randf() < 0.2: # 20% chance to stop
 		movement_direction = Vector2.ZERO
 	else:
 		pick_new_direction()
