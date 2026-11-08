@@ -14,3 +14,10 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	if direction.length() >= DESPAWN_DIST:
 		queue_free()
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body is Werewolf:
+		body.eat(10, 5)
+		queue_free()
+	#print("aaaaaaaa im being ieatean")

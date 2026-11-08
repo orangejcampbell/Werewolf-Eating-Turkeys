@@ -66,3 +66,12 @@ shape = SubResource("RectangleShape2D_eovvr")
 [node name="DirectionChangeTimer" type="Timer" parent="." unique_id=1271124355]
 wait_time = 2.0
 autostart = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=785553106]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=266148951]
+scale = Vector2(1.1, 1.1)
+shape = SubResource("RectangleShape2D_eovvr")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -29,3 +29,10 @@ func _on_direction_timer_timeout() -> void:
 		movement_direction = Vector2.ZERO
 	else:
 		pick_new_direction()
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body is Werewolf:
+		body.eat(3, 1)
+		queue_free()
+	#print("aaaaaaaa im being ieatean")
