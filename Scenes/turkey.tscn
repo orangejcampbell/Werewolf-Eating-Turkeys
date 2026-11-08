@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://l651hp5cbmex" path="res://Sprites/turkey.png" id="1_ecnj1"]
 [ext_resource type="Script" uid="uid://cwsd7y0o7uc1i" path="res://Scripts/turkey.gd" id="1_jr36y"]
+[ext_resource type="AudioStream" uid="uid://b1n7vtwuismhu" path="res://Sounds/Crunch.mp3" id="3_q1nv2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jr36y"]
 size = Vector2(72, 88)
@@ -25,4 +26,8 @@ collision_layer = 2
 scale = Vector2(1.1, 1.1)
 shape = SubResource("RectangleShape2D_jr36y")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=450429728]
+stream = ExtResource("3_q1nv2")
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]

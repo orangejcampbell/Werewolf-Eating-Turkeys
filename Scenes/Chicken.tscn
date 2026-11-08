@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://banj8n266uvth" path="res://Scripts/chicken.gd" id="1_eovvr"]
 [ext_resource type="Texture2D" uid="uid://dtqkoggmllnkt" path="res://Sprites/chicken.png" id="1_k4lb1"]
 [ext_resource type="Script" uid="uid://c1skmcbap3q4c" path="res://Scripts/animation_player.gd" id="3_vb1u8"]
+[ext_resource type="AudioStream" uid="uid://b1n7vtwuismhu" path="res://Sounds/Crunch.mp3" id="4_2in5d"]
 
 [sub_resource type="Animation" id="Animation_eovvr"]
 length = 0.001
@@ -74,4 +75,8 @@ collision_layer = 2
 scale = Vector2(1.1, 1.1)
 shape = SubResource("RectangleShape2D_eovvr")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1384188795]
+stream = ExtResource("4_2in5d")
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]
