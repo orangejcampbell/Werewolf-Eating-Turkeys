@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ddvn6u1xb2dew" path="res://Scripts/main_menu.gd" id="1_48xlc"]
 [ext_resource type="Texture2D" uid="uid://dl2txt6ep3xpr" path="res://Sprites/main_menuBG.png" id="2_1ehe0"]
+[ext_resource type="FontFile" uid="uid://cp7h8vq05kf55" path="res://Poco.ttf" id="3_1ehe0"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ce3w2"]
 texture = ExtResource("2_1ehe0")
@@ -78,7 +79,10 @@ offset_right = 381.5
 offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = -7
+theme_override_constants/shadow_offset_y = 8
+theme_override_fonts/font = ExtResource("3_1ehe0")
 theme_override_font_sizes/font_size = 64
 text = "Werewolf Eating Turkeys"
 horizontal_alignment = 1

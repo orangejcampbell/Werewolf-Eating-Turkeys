@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://pp3robqluldj"]
+
+[ext_resource type="FontFile" uid="uid://cp7h8vq05kf55" path="res://Poco.ttf" id="1_5jm55"]
+[ext_resource type="Script" uid="uid://bogq1tq4evtix" path="res://Scripts/ending.gd" id="1_kg0jb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ew20g"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[node name="Ending" type="Control" unique_id=854070559]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kg0jb")
+
+[node name="Panel" type="Panel" parent="." unique_id=1084817383]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=149346941]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -193.0
+offset_top = -219.0
+offset_right = 193.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 25
+
+[node name="retry" type="Button" parent="VBoxContainer" unique_id=707964954]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.41568628, 0.41568628, 0.41568628, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_ew20g")
+text = "Retry?"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1563090956]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.41568628, 0.41568628, 0.41568628, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_ew20g")
+text = "Quit"
+
+[node name="Label" type="Label" parent="." unique_id=1388647531]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 355.0
+offset_right = 578.0
+offset_bottom = 411.0
+theme_override_fonts/font = ExtResource("1_5jm55")
+theme_override_font_sizes/font_size = 34
+text = "Total Meat Gathered: "
+
+[node name="Label2" type="Label" parent="." unique_id=978316283]
+layout_mode = 0
+offset_left = 580.0
+offset_top = 357.0
+offset_right = 748.0
+offset_bottom = 408.0
+theme_override_fonts/font = ExtResource("1_5jm55")
+theme_override_font_sizes/font_size = 34
+text = "0"
+
+[node name="Label3" type="Label" parent="." unique_id=2146127693]
+layout_mode = 0
+offset_left = 383.0
+offset_top = 77.0
+offset_right = 757.0
+offset_bottom = 301.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = -7
+theme_override_constants/shadow_offset_y = 8
+theme_override_fonts/font = ExtResource("1_5jm55")
+theme_override_font_sizes/font_size = 100
+text = "The
+End"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
