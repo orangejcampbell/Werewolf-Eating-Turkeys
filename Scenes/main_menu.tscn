@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://ddvn6u1xb2dew" path="res://Scripts/main_menu.gd" id="1_48xlc"]
 [ext_resource type="Texture2D" uid="uid://dl2txt6ep3xpr" path="res://Sprites/main_menuBG.png" id="2_1ehe0"]
 [ext_resource type="FontFile" uid="uid://cp7h8vq05kf55" path="res://Poco.ttf" id="3_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://b52ktvcqfib7l" path="res://Sprites/werewolf.png" id="4_ce3w2"]
+[ext_resource type="Script" uid="uid://dqnmtrqe8mvca" path="res://Scripts/wilf_image.gd" id="4_opfnp"]
+[ext_resource type="Texture2D" uid="uid://bip33d7vldw1a" path="res://Sprites/jeraldine.jpg" id="6_cp0ys"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ce3w2"]
 texture = ExtResource("2_1ehe0")
@@ -27,6 +30,7 @@ grow_vertical = 2
 script = ExtResource("1_48xlc")
 
 [node name="Panel" type="Panel" parent="." unique_id=2145136731]
+z_index = -2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -88,6 +92,22 @@ theme_override_font_sizes/font_size = 64
 text = "Werewolf Eating Turkeys"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="wilfImage" type="Node" parent="." unique_id=1794889138]
+script = ExtResource("4_opfnp")
+
+[node name="Femto" type="Sprite2D" parent="wilfImage" unique_id=965855115]
+z_index = -1
+position = Vector2(1052, 498)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ce3w2")
+
+[node name="Jeraldine" type="Sprite2D" parent="wilfImage" unique_id=1814104114]
+visible = false
+z_index = -1
+position = Vector2(1052, 498)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_cp0ys")
 
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
