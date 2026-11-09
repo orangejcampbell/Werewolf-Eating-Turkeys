@@ -9,8 +9,11 @@ var healthTimer: float = 0.0
 signal health_changed(newHealth: int)
 
 func _physics_process(delta: float) -> void:
-	velocity.x = SPEED * Input.get_axis("left", "right")
-	velocity.y = SPEED * Input.get_axis("up", "down")
+	if Input.is_action_pressed("move towards mouse"):
+		velocity = (get_global_mouse_position() - get_global_position()).normalized() * SPEED
+	else:
+		velocity.x = SPEED * Input.get_axis("left", "right")
+		velocity.y = SPEED * Input.get_axis("up", "down")
 	move_and_slide()
 	
 	healthTimer += delta
