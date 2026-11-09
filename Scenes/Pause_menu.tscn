@@ -12,6 +12,7 @@ shadow_size = 5
 shadow_offset = Vector2(0, 2)
 
 [node name="Control" type="Control" unique_id=130129024]
+z_index = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
