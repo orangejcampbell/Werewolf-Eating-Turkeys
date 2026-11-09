@@ -6,3 +6,6 @@ extends Control
 func update(health: int) -> void:
 	scoreLabel.set_text(str(GlobalData.score))
 	healthLabel.set_text(str(health))
+	
+	if health <= 0:
+		get_tree().change_scene_to_file("res://Scenes/ending.tscn")

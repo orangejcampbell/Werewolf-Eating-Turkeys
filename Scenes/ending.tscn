@@ -94,4 +94,5 @@ text = "The
 End"
 horizontal_alignment = 1
 
+[connection signal="pressed" from="VBoxContainer/retry" to="." method="_on_retry_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
