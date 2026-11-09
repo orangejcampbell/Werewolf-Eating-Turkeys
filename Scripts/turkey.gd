@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var target: Node2D
+@export var target: Werewolf = null
 
 @onready var hitbox1: CollisionShape2D = $CollisionShape2D
 @onready var hitbox2: CollisionShape2D = $Area2D/CollisionShape2D

@@ -3,13 +3,14 @@ extends CharacterBody2D
 @export var speed: float = 60.0
 
 var movement_direction: Vector2 = Vector2.ZERO
-var movementsRemaining: int = 20
 
+@export var target: Werewolf = null
 @onready var direction_timer: Timer = $DirectionChangeTimer
 @onready var sfx: AudioStreamPlayer = $AudioStreamPlayer
 @onready var hitbox1: CollisionShape2D = $CollisionShape2D
 @onready var hitbox2: CollisionShape2D = $Area2D/CollisionShape2D
 
+const DESPAWN_DIST = 2000.0
 
 func _ready() -> void:
 	randomize()
@@ -30,8 +31,7 @@ func pick_new_direction() -> void:
 
 func _on_direction_timer_timeout() -> void:
 	# Randomly decide whether to keep moving or pause (idle) for a moment
-	movementsRemaining -= 1
-	if movementsRemaining == 0:
+	if target != null and (get_global_position() - target.get_global_position()).length() >= DESPAWN_DIST:
 		queue_free()
 	elif randf() < 0.2: # 20% chance to stop
 		movement_direction = Vector2.ZERO
