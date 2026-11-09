@@ -27,3 +27,5 @@ offset_right = -718.0
 offset_bottom = -403.0
 
 [node name="background" parent="." unique_id=1986846270 instance=ExtResource("2_go701")]
+
+[connection signal="health_changed" from="Werewolf" to="Werewolf/Camera2D/UI" method="update"]
