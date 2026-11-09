@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ci6m0pm0jdhsc" path="res://Scripts/ui.gd" id="1_q7pk6"]
 [ext_resource type="Texture2D" uid="uid://bmf3bwoq5y5tx" path="res://Sprites/UIimage.png" id="1_qdvrb"]
 [ext_resource type="FontFile" uid="uid://cp7h8vq05kf55" path="res://Poco.ttf" id="3_2246s"]
+[ext_resource type="Texture2D" uid="uid://cyepocj0igjq5" path="res://Sprites/blood.png" id="5_q7pk6"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nf4gj"]
 texture = ExtResource("1_qdvrb")
@@ -51,7 +52,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_nf4gj")
 [node name="Sprite2D" type="Sprite2D" parent="Panel2" unique_id=26591291]
 position = Vector2(31, 33)
 scale = Vector2(2.0454547, 2.1363635)
-texture = ExtResource("1_jxero")
+texture = ExtResource("5_q7pk6")
 
 [node name="Health" type="Label" parent="Panel2" unique_id=1375759729]
 layout_mode = 0
