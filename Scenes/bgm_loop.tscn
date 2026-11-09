@@ -4,5 +4,6 @@
 
 [node name="bgmLoop" type="AudioStreamPlayer" unique_id=674212117]
 stream = ExtResource("1_d40vn")
+volume_db = -14.648
 autoplay = true
 parameters/looping = true

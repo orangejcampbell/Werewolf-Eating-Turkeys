@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://buuiyu0dvl46o"]
+
+[ext_resource type="Script" uid="uid://dfpv4ubf0fvj0" path="res://Scripts/bomb_turkey.gd" id="1_8ipff"]
+[ext_resource type="Texture2D" uid="uid://c6rypsghwu57q" path="res://Sprites/bomb_turkey.png" id="2_8ipff"]
+[ext_resource type="AudioStream" uid="uid://dgu4qws3hbrkn" path="res://Sounds/FIRE IN DA HOLE111111111111.mp3" id="3_8ipff"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jr36y"]
+size = Vector2(72, 88)
+
+[node name="bombTurkey" type="CharacterBody2D" unique_id=1334464986]
+collision_layer = 2
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_8ipff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=350013509]
+shape = SubResource("RectangleShape2D_jr36y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1731280514]
+scale = Vector2(2, 2)
+texture = ExtResource("2_8ipff")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2045716175]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1918982368]
+scale = Vector2(1.1, 1.1)
+shape = SubResource("RectangleShape2D_jr36y")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=450429728]
+stream = ExtResource("3_8ipff")
+
+[node name="DirectionChangeTimer" type="Timer" parent="." unique_id=1055636614]
+wait_time = 2.0
+autostart = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]
+[connection signal="timeout" from="DirectionChangeTimer" to="." method="_on_direction_timer_timeout"]

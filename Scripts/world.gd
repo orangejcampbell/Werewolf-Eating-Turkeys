@@ -3,9 +3,11 @@ extends Node2D
 @onready var werewolf: CharacterBody2D = %Werewolf
 var chickenProgress: float = 0.0
 var turkeyProgress: float = 0.0
+var bombTurkeyProgress: float = 0.0
 
 @export var maxChickensPerSecond: float = 5.0
 @export var maxTurkeysPerSecond: float = 1.0
+@export var maxBombTurkeysPerSecond: float = 1.0
 @export var minSpawnDistance: Vector2 = Vector2(800.0, 400.0)
 @export var maxSpawnDistance: Vector2 = Vector2(1000.0, 600.0)
 @onready var PauseMenu = %Werewolf/Camera2D/Pausemenu
@@ -15,12 +17,16 @@ func _process(delta: float) -> void:
 	# spawning
 	turkeyProgress += randf() * delta * maxTurkeysPerSecond
 	chickenProgress += randf() * delta * maxChickensPerSecond
+	bombTurkeyProgress += randf() * delta * maxBombTurkeysPerSecond
 	while turkeyProgress >= 1.0:
 		spawn(preload("res://Scenes/turkey.tscn")).target = werewolf
 		turkeyProgress -= 1.0
 	while chickenProgress >= 1.0:
 		spawn(preload("res://Scenes/Chicken.tscn"))
 		chickenProgress -= 1.0
+	while bombTurkeyProgress >= 1.0:
+		spawn(preload("res://Scenes/bomb_turkey.tscn")).target = werewolf
+		bombTurkeyProgress -= 1.0
 	if Input.is_action_just_pressed("Pause"):
 		pause_menu()
 
