@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/Werewolf Eating Turkeys.mp3-9385a28134a16d01f
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

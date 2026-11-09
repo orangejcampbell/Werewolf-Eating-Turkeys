@@ -8,4 +8,4 @@ func update(health: int) -> void:
 	healthLabel.set_text(str(health))
 	
 	if health <= 0:
-		get_tree().change_scene_to_file("res://Scenes/ending.tscn")
+		get_tree().call_deferred("change_scene_to_file", "res://Scenes/ending.tscn")

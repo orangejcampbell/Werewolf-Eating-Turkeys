@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dg21ae4f8ld27" path="res://Sprites/wherewolf2.png" id="2_jk8qu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jk8qu"]
-size = Vector2(80, 130)
+size = Vector2(80, 110)
 
 [node name="Werewolf" type="CharacterBody2D" unique_id=1003030578]
 collision_mask = 6
@@ -15,5 +15,5 @@ script = ExtResource("1_jk8qu")
 shape = SubResource("RectangleShape2D_jk8qu")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2008301608]
-rotation = 1.5707964
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("2_jk8qu")
