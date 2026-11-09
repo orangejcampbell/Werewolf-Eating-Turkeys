@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dqlgcbqk0st84"]
+
+[ext_resource type="AudioStream" uid="uid://bbg48rwme50ti" path="res://Sounds/Werewolf Eating Turkeys.mp3" id="1_d40vn"]
+
+[node name="bgmLoop" type="AudioStreamPlayer" unique_id=674212117]
+stream = ExtResource("1_d40vn")
+autoplay = true
+parameters/looping = true

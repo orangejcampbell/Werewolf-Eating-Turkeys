@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bbg48rwme50ti"
+path="res://.godot/imported/Werewolf Eating Turkeys.mp3-9385a28134a16d01fc523e42fb309b1c.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Werewolf Eating Turkeys.mp3"
+dest_files=["res://.godot/imported/Werewolf Eating Turkeys.mp3-9385a28134a16d01fc523e42fb309b1c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
